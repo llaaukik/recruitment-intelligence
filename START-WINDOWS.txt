@@ -1,0 +1,42 @@
+RECRUITMENT INTELLIGENCE SYSTEM — WINDOWS START GUIDE
+
+FIRST TIME SETUP
+- Open this recruitment-intelligence-system folder in VS Code.
+- Alternatively, double-click START-BACKEND.bat and START-FRONTEND.bat in separate windows.
+
+BACKEND — TERMINAL 1
+1. cd backend
+2. py -m venv .venv
+3. .venv\Scripts\activate
+4. python -m pip install --upgrade pip
+5. pip install -r requirements.txt
+6. python -m uvicorn main:app --reload --port 8000
+7. Keep this terminal open.
+8. Health: http://127.0.0.1:8000/api/health
+   Docs:   http://127.0.0.1:8000/docs
+
+FRONTEND — TERMINAL 2
+1. Open a second VS Code terminal at the project root.
+2. cd frontend
+3. npm install
+4. npm run dev
+5. Open the exact Local URL printed by Vite (5173 or 5174 etc.).
+
+LOGIN
+- First run: choose Create an account.
+- Register with your real recruiter name, email and a password of at least 8 characters.
+- No default email/password is provided.
+- Log out from the top bar or Settings. Sign in again with the registered credentials.
+
+JOB / RESUME / RANKING FLOW
+1. Create a job and add required skills separated by commas.
+2. Upload each applicant resume and select that same job. Each resume becomes a separate candidate record.
+3. On Jobs & openings, click View ranking for that job.
+4. Enter each candidate's screening test score (0–100) in the candidate profile after the same job-related test is completed.
+5. Ranking uses ATS 70% + test 30% when a test score exists; before that, candidates are provisionally ranked by ATS score.
+
+IMPORTANT
+- Keep both terminals running.
+- Port 8000 root may say Not Found. Use /api/health or /docs.
+- If Vite picks another port, open the Local URL it prints. Do not guess the port.
+- SQLite database is backend/recruitment.db. MySQL Workbench is not required.
