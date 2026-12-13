@@ -1,112 +1,262 @@
 # Recruitment Intelligence System
 
-A local academic recruitment decision-support prototype built with React, Vite, FastAPI, SQLAlchemy and SQLite.
+An AI-powered recruitment support platform designed to help recruiters manage job openings, organize candidate resumes, analyze candidate profiles, and support data-driven hiring decisions.
 
-## Included features
+## Overview
 
-- Recruiter registration and login with PBKDF2 password hashing and 12-hour signed access tokens.
-- Recruiter name, email and role shown in the workspace header, sidebar and Settings.
-- Logout from the header or Settings, returning to the login page.
-- Job opening creation and job-specific candidate pools. Multiple resumes can be uploaded against the same job.
-- PDF and DOCX resume text extraction with basic keyword/experience/education parsing.
-- Job-specific ATS heuristic score: 80% required-skill coverage + 20% profile completeness.
-- Built-in 10-question role-based MCQ screening test for Data Analyst, QA Engineer and general Software roles; score is calculated and saved automatically. Recruiters can also enter an externally administered score manually.
-- Job-wise ranking: 70% ATS + 30% screening test when a test score exists; otherwise provisional ranking by ATS score until the candidate completes the test.
-- Candidate details, review status, dashboard statistics and audit trail.
-- SQLite database stored at `backend/recruitment.db`.
+The Recruitment Intelligence System aims to simplify the recruitment process by combining resume analysis, job-specific candidate matching, personality prediction, and explainable AI.
 
-## Important scoring note
+Recruiters can create job openings, manage candidate information, and review candidate rankings through a centralized dashboard.
 
-This is a transparent academic heuristic, not a commercial ATS, validated assessment, or scientifically validated hiring model. Resume parsing can miss information. Verify all extracted details. Screening-test scores should come from a consistent job-related test. The illustrative Big Five questionnaire is kept separate and is not used in ATS scores or candidate ranking. The built-in screening quiz is a small academic demonstration question bank, not a validated professional examination. Recruiters must review evidence and make final decisions.
+The proposed system follows a human-centered approach: AI provides insights and recommendations, while the recruiter makes the final hiring decision.
 
-## Requirements
+## Key Features
 
-- Python 3.10 or newer
-- Node.js 18 or newer (Node 20 LTS or newer recommended)
-- npm
+### Currently Developed
+- Recruiter Registration and Login
+- Recruiter Dashboard
+- Job Creation and Management
+- Candidate Management
+- Candidate Resume Upload API
+- Assessment API
+- Candidate Status Management
+- Job-wise Ranking Interface
+- Audit Log API
 
-## Windows setup
+### Planned AI Features
+- Resume Parsing using NLP
+- Skill and Experience Extraction
+- Job Description Analysis
+- ATS Score Calculation
+- IPIP-based Personality Assessment
+- Big Five (OCEAN) Personality Prediction
+- Resume and Personality Trait Comparison
+- Explainable AI using SHAP and LIME
+- Candidate Comparison and Ranking
 
-Open the `recruitment-intelligence-system` folder in VS Code. On Windows, you can also double-click `START-BACKEND.bat` and `START-FRONTEND.bat` in separate windows.
+## Proposed System Workflow
 
-### Backend — Terminal 1
+1. Recruiter registers and logs in.
+2. Recruiter creates a job opening.
+3. Multiple candidate resumes are associated with the job.
+4. The system extracts information from resumes.
+5. Job requirements are compared with candidate profiles.
+6. Candidates complete an IPIP-based personality assessment.
+7. The system predicts Big Five personality traits.
+8. Resume-based and personality-based results are combined.
+9. Candidates are compared and ranked.
+10. The recruiter reviews the results and makes the final decision.
 
-```powershell
+## Technology Stack
+
+| Component | Technology |
+|---|---|
+| Frontend | React.js, Vite |
+| Backend | Python, FastAPI |
+| Database | SQLite (current implementation) |
+| ORM | SQLAlchemy |
+| API Testing | Swagger UI |
+| Resume NLP | spaCy (planned) |
+| Machine Learning | Scikit-learn (planned) |
+| Deep Learning | PyTorch, Hugging Face (planned) |
+| Explainable AI | SHAP, LIME (planned) |
+| Future Database | PostgreSQL |
+
+## System Architecture
+
+```text
+          Recruiter
+              |
+              v
+       React Frontend
+          (Vite)
+              |
+              v
+       FastAPI Backend
+              |
+       -----------------
+       |       |       |
+       v       v       v
+    Auth     Jobs   Candidates
+       |       |       |
+       -----------------
+              |
+              v
+       SQLAlchemy ORM
+              |
+              v
+        SQLite Database
+
+       Planned AI Pipeline
+              |
+       -------------------
+       |        |        |
+       v        v        v
+     Resume  Personality  Job
+     NLP     Prediction  Matching
+       |        |        |
+       -------------------
+              |
+              v
+       Comparison & Ranking
+              |
+              v
+       Recruiter Decision
+```
+
+## Project Structure
+
+```text
+recruitment-intelligence-system/
+│
+├── backend/
+│   ├── main.py
+│   ├── models.py
+│   ├── schemas.py
+│   ├── database.py
+│   ├── requirements.txt
+│   └── recruitment.db
+│
+├── frontend/
+│   ├── src/
+│   │   ├── App.jsx
+│   │   └── ...
+│   ├── package.json
+│   └── vite.config.js
+│
+├── START-BACKEND.bat
+└── README.md
+```
+
+*Note: The structure above represents the main project files; additional files may be present.*
+
+## Installation and Setup
+
+### Prerequisites
+
+- Python 3.10+
+- Node.js and npm
+- Git
+
+### 1. Clone the Repository
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+cd recruitment-intelligence-system
+```
+
+### 2. Start the Backend
+
+Open a terminal in the project root directory.
+
+```bash
 cd backend
-py -m venv .venv
+python -m venv .venv
+```
+
+Activate the virtual environment on Windows:
+
+```bash
 .venv\Scripts\activate
-python -m pip install --upgrade pip
+```
+
+Install dependencies:
+
+```bash
 pip install -r requirements.txt
+```
+
+Start the FastAPI server:
+
+```bash
 python -m uvicorn main:app --reload --port 8000
 ```
 
-Keep this terminal open. API health: <http://127.0.0.1:8000/api/health> and API docs: <http://127.0.0.1:8000/docs>.
+Backend URL:
 
-### Frontend — Terminal 2
+```text
+http://127.0.0.1:8000
+```
 
-Open a second terminal in the project root:
+Swagger API Documentation:
 
-```powershell
+```text
+http://127.0.0.1:8000/docs
+```
+
+### 3. Start the Frontend
+
+Open another terminal:
+
+```bash
 cd frontend
 npm install
 npm run dev
 ```
 
-Open the exact `Local` URL printed by Vite. Vite may use port 5173 or the next available port. The backend CORS configuration accepts local `localhost` and `127.0.0.1` origins across development ports.
-
-## First login
-
-1. Open the Vite frontend URL.
-2. Select **Create an account**.
-3. Enter your name, email and a password of at least 8 characters.
-4. The first recruiter account is saved in `backend/recruitment.db` and signed in automatically.
-5. Log out from the header or Settings. Sign in again with the registered email and password.
-
-There is no default username or password.
-
-## Recommended workflow
-
-1. Create a job, e.g. Data Analyst, and enter comma-separated required skills such as `python, sql, excel, pandas, power bi`.
-2. Open Add Candidate → Upload resume. Select that job for every resume belonging to the same opening. Each uploaded resume is stored as a separate candidate and linked to that job.
-3. Open a candidate profile and select **Start skill test**. The app shows a 10-question test based on the role (Data Analyst, QA or Software Fundamentals). The submitted score is calculated automatically and saved.
-4. Open Jobs & openings → View ranking to see all resumes for that job ordered by the current ranking score.
-5. If an external test was used instead, the recruiter can enter its score on the candidate profile. Update each candidate's status after human review.
-
-## Database
-
-SQLite is used by default; MySQL Workbench is not required. The database is created automatically at `backend/recruitment.db`. Existing SQLite databases are retained. On startup, the backend adds the `test_score` column to an older candidates table if it is missing.
-
-## Troubleshooting
-
-- If `/` on port 8000 shows `{"detail":"Not Found"}`, that is expected. Use `/api/health` or `/docs`.
-- If Vite reports that another process is using 5173, open the alternative local URL it prints (often 5174). CORS supports local Vite ports.
-- If `vite` is not recognized, run `npm install` inside `frontend` before `npm run dev`.
-- If a module is missing in Python, activate `backend/.venv` and run `pip install -r requirements.txt`.
-- If a port is already in use, stop the earlier server with `Ctrl+C` or use a free port.
-
-## Project structure
+Frontend URL:
 
 ```text
-recruitment-intelligence-system/
-├── backend/
-│   ├── main.py
-│   ├── database.py
-│   ├── models.py
-│   ├── schemas.py
-│   ├── services.py
-│   └── requirements.txt
-├── frontend/
-│   ├── .env
-│   ├── index.html
-│   ├── package.json
-│   └── src/
-│       ├── App.jsx
-│       ├── main.jsx
-│       └── styles.css
-├── README.md
-├── START-WINDOWS.txt
-├── START-BACKEND.bat
-└── START-FRONTEND.bat
+http://127.0.0.1:5173
 ```
 
-For real deployment, use a managed identity provider, secrets manager, HTTPS, rate limiting, database migrations, audit controls, file malware scanning and privacy/legal review. The included token mechanism is intended only for a local classroom prototype.
+## API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/auth/register` | Register recruiter |
+| POST | `/api/auth/login` | Recruiter login |
+| GET | `/api/auth/me` | Get current user |
+| GET | `/api/health` | Check backend status |
+| GET | `/api/jobs` | Retrieve job openings |
+| POST | `/api/jobs` | Create a job |
+| GET | `/api/candidates` | Retrieve candidates |
+| POST | `/api/candidates` | Create candidate |
+| POST | `/api/candidates/upload` | Upload resume |
+| GET | `/api/candidates/{candidate_id}` | Get candidate details |
+| POST | `/api/candidates/{candidate_id}/assessment` | Submit assessment |
+| PATCH | `/api/candidates/{candidate_id}/status` | Update candidate status |
+| GET | `/api/dashboard` | Retrieve dashboard data |
+| GET | `/api/audit` | Retrieve audit records |
+| POST | `/api/demo/seed` | Insert demo data |
+
+## Project Objectives
+
+- Reduce manual effort in candidate screening.
+- Support job-specific candidate evaluation.
+- Combine resume information with personality assessment.
+- Provide understandable and explainable AI insights.
+- Help recruiters compare candidate profiles.
+- Keep the final hiring decision under human control.
+
+## Future Scope
+
+- Integration of advanced NLP models for resume understanding.
+- Big Five personality prediction using machine learning.
+- SHAP and LIME-based result explanations.
+- PostgreSQL database integration.
+- Improved candidate comparison and analytics.
+- Support for multiple Indian languages.
+- Integration of structured interviews and additional assessments.
+
+## Important Note
+
+This project is under development. The AI-based personality prediction, trait fusion, and explainability modules are part of the proposed development scope and should not be considered completed until implemented and tested.
+
+AI-generated scores are intended to support recruiter review, not to independently determine hiring decisions.
+
+## Academic Project
+
+**Project Title:** Personality Prediction for Employee Hiring Using AI
+
+**Department:** Computer Engineering
+
+**Academic Year:** 2026–2027
+
+**Institute:** Sir Visvesvaraya Institute of Technology, Nashik
+
+**Team ID:** G14
+
+---
+
+Developed as an academic project to explore the application of Artificial Intelligence and Machine Learning in recruitment and candidate evaluation.
